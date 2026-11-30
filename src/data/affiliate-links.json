@@ -48,6 +48,13 @@
       "provider": "mercadoLivre",
       "destinationUrl": "https://meli.la/1wmfJpB",
       "active": true
+    },
+    {
+      "slug": "lanterna-cabeca",
+      "label": "Lanterna de Cabeça LED Recarregável USB",
+      "provider": "amazon",
+      "destinationUrl": "https://www.amazon.com.br/dp/B0FFW4HHMT?tag=melhoresviolo-20",
+      "active": true
     }
   ]
 }
