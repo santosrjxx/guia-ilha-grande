@@ -1,0 +1,40 @@
+name: Publish Scheduled Articles
+
+# Cadência: a cada 3h (8x/dia). Pra um blog desse tamanho não faz sentido rodar de hora em
+# hora só pra, na prática, quase nunca ter nada pra publicar — 3h de atraso máximo entre o
+# horário agendado e o artigo ir ao ar é aceitável, e gasta menos minutos de GitHub Actions.
+# workflow_dispatch fica disponível pra forçar uma checagem manual quando precisar.
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+
+      - name: Publica artigos agendados cujo horário já chegou
+        run: node scripts/publish-scheduled.mjs
+
+      - name: Commit e push se algum artigo foi publicado
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nada pra publicar agora."
+            exit 0
+          fi
+
+          SLUGS=$(git status --porcelain -- src/content/articles/ | awk '{print $2}' | xargs -n1 basename | sed 's/\.mdx\?$//' | paste -sd ', ' -)
+
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add src/content/articles/
+          git commit -m "chore: publica artigos agendados automaticamente" -m "Artigos: ${SLUGS}"
+          git push
