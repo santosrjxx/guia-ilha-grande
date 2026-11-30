@@ -34,6 +34,20 @@
       "provider": "rentcar",
       "destinationUrl": "https://www.rentcars.com/pt-br/?requestorid=11179&utm_source=www.guiadeilhagrande.com.br&utm_medium=afiliado-link",
       "active": true
+    },
+    {
+      "slug": "bastao-trekking",
+      "label": "Bastão de Trekking Retrátil (Par)",
+      "provider": "amazon",
+      "destinationUrl": "https://www.amazon.com.br/dp/B0DJ1KPCYB?tag=melhoresviolo-20",
+      "active": true
+    },
+    {
+      "slug": "bastao-trekking",
+      "label": "Bastão Caminhada Trekking Bengala Trilha Alumínio Retrátil",
+      "provider": "mercadoLivre",
+      "destinationUrl": "https://meli.la/1wmfJpB",
+      "active": true
     }
   ]
 }
