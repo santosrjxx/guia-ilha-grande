@@ -62,6 +62,20 @@
       "provider": "mercadoLivre",
       "destinationUrl": "https://meli.la/1RNvCgX",
       "active": true
+    },
+    {
+      "slug": "power-bank-anker",
+      "label": "Anker Power Bank 10.000mAh 30W com Cabo USB-C Integrado",
+      "provider": "amazon",
+      "destinationUrl": "https://www.amazon.com.br/dp/B0CZ9M6X8Q?tag=melhoresviolo-20",
+      "active": true
+    },
+    {
+      "slug": "power-bank-anker",
+      "label": "Power Bank Anker 10.000mAh",
+      "provider": "mercadoLivre",
+      "destinationUrl": "https://meli.la/22EfmS5",
+      "active": true
     }
   ]
 }
