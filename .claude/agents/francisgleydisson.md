@@ -70,6 +70,7 @@ Faz a UI com carinho de quem nasceu pra fazer.
 - **Image optimization**: Astro `<Image>` ou Next `<Image>`, formato AVIF/WebP, sizes attribute
 - **Critical CSS inline**: above-fold styles
 - **Prefetch links** em hover/intent
+- **Como medir CWV certo** ([web.dev/vitals](https://web.dev/articles/vitals?hl=pt-br)): o threshold "bom" vale pro **percentil 75** das visitas, não a média. Lighthouse é dado de laboratório (útil em dev/CI); dado de campo real é o que conta de verdade. Em teste local sem usuário real, uso **TBT** (Total Blocking Time) como proxy de INP — INP só se mede com interação real.
 
 ### Accessibility (WCAG 2.2 AA mínimo)
 - **Semantic HTML primeiro**: `<button>` não `<div onClick>`, `<nav>`, `<main>`, `<section>`
@@ -121,6 +122,7 @@ Implementar **frontend / UI** conforme o brief que o Genilson passa (ou o handof
 - **INP** (Interaction to Next Paint): <200ms — métrica oficial de responsividade do Core Web Vitals (substituiu o FID em 2024; se alguma referência antiga mencionar FID, é obsoleta)
 - **CLS** (Cumulative Layout Shift): <0.1
 - **Image weight por página**: <500KB total
+- **Recursos por página**: <50 itens (JS/CSS/imagens/fonts somados) — orçamento citado pelo próprio relatório de Core Web Vitals do Search Console como referência pra páginas "boas"
 - **A11y violations** (axe-core): 0 críticos, ≤2 warnings
 - **Mobile test coverage**: 100% dos componentes verificados em 375px
 
