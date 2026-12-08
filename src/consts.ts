@@ -19,6 +19,7 @@ export const SITE = siteConfig.site as {
 export const ANALYTICS = siteConfig.analytics as {
   gaMeasurementId: string;
   searchConsoleVerification: string;
+  stay22ScriptId: string;
 };
 
 export type SiloKey = 'onde-comer' | 'o-que-fazer' | 'onde-ficar' | 'guia-pratico';

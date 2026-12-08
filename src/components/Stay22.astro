@@ -1,0 +1,36 @@
+---
+// Script do Stay22 (monetização de afiliados de hospedagem — Booking, Agoda, Expedia,
+// Vrbo etc.), carregado só depois que o visitante aceita o aviso de cookies
+// (CookieConsent.astro), igual ao Analytics.astro — não pesa no LCP da primeira visita
+// e respeita a LGPD. O ID vem de site-config.json (campo editável no CMS, aba
+// "Configurações do Site" > "Google Analytics, Search Console e Stay22").
+import { ANALYTICS, isPending } from '../consts';
+
+const stay22Id = ANALYTICS.stay22ScriptId;
+const enabled = !isPending(stay22Id);
+---
+
+{enabled && (
+  <script define:vars={{ stay22Id }} is:inline>
+    const STORAGE_KEY = 'cookie-consent-accepted';
+
+    function loadStay22() {
+      if (window.__stay22Loaded) return;
+      window.__stay22Loaded = true;
+
+      window.Stay22 = window.Stay22 || {};
+      window.Stay22.params = { lmaID: stay22Id };
+
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://lma.stay22.com/letmeallez.js';
+      document.head.appendChild(script);
+    }
+
+    if (localStorage.getItem(STORAGE_KEY)) {
+      loadStay22();
+    } else {
+      document.addEventListener('cookie-consent-accepted', loadStay22, { once: true });
+    }
+  </script>
+)}
