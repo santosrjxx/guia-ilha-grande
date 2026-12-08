@@ -24,7 +24,7 @@ Para garantir que você tenha a melhor experiência na Costa Verde, seguimos qua
 
 ## Transparência sobre Links de Afiliados
 
-Para manter o Guia Ilha Grande gratuito e independente, participamos de programas de afiliados com empresas que confiamos, como **Amazon, Mercado Livre, Booking.com e Rentcars**.
+Para manter o Guia Ilha Grande gratuito e independente, participamos de programas de afiliados com empresas que confiamos, como **Amazon, Mercado Livre, Booking.com e KAYAK**.
 
 **Como isso funciona na prática?**
 Quando você faz uma reserva de [onde ficar em Ilha Grande](/onde-ficar/) ou compra um equipamento de trilha através dos nossos links, recebemos uma pequena comissão. **Você não paga um centavo a mais por isso.**

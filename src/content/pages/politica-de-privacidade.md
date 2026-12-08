@@ -25,7 +25,7 @@ Os formulários do site são processados pelo serviço terceiro [FormSubmit](htt
 
 ## Links de afiliados e cookies de terceiros
 
-Ao clicar em links de afiliados (Amazon, Mercado Livre, Booking.com, Rentcars), você é redirecionado para o site do parceiro, que possui sua própria política de privacidade e pode utilizar cookies próprios para rastrear a origem da indicação.
+Ao clicar em links de afiliados (Amazon, Mercado Livre, Booking.com, KAYAK), você é redirecionado para o site do parceiro, que possui sua própria política de privacidade e pode utilizar cookies próprios para rastrear a origem da indicação.
 
 ## Publicidade e fornecedores terceirizados
 

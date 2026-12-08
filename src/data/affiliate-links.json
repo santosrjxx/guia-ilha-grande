@@ -30,9 +30,9 @@
     },
     {
       "slug": "rentcars",
-      "label": "Rentcars",
+      "label": "KAYAK (aluguel de carro, via Stay22)",
       "provider": "rentcar",
-      "destinationUrl": "https://www.rentcars.com/pt-br/?requestorid=11179&utm_source=www.guiadeilhagrande.com.br&utm_medium=afiliado-link",
+      "destinationUrl": "https://kayak.stay22.com/guiadeilhagrande/WBl8FgWwE7",
       "active": true
     },
     {

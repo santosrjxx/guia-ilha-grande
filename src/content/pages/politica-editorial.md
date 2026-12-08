@@ -9,7 +9,7 @@ As recomendações do Guia Ilha Grande são definidas exclusivamente pela nossa 
 
 ## Uso de links de afiliados
 
-Participamos dos programas de afiliados da Amazon, Mercado Livre, Booking.com e Rentcars. Quando você clica em um desses links e realiza uma compra ou reserva, podemos receber uma comissão — sem qualquer custo adicional para você. Esses links são sempre identificados com o atributo `rel="sponsored"`, conforme as diretrizes do Google para conteúdo monetizado.
+Participamos dos programas de afiliados da Amazon, Mercado Livre, Booking.com e KAYAK. Quando você clica em um desses links e realiza uma compra ou reserva, podemos receber uma comissão — sem qualquer custo adicional para você. Esses links são sempre identificados com o atributo `rel="sponsored"`, conforme as diretrizes do Google para conteúdo monetizado.
 
 ## Publicidade paga
 
