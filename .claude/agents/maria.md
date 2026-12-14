@@ -137,6 +137,25 @@ Este projeto (Guia Ilha Grande, Astro SSG) não tem o `voice-and-tone.md` nem as
 - Texto-âncora de link interno sempre descritivo (ex: "veja os horários da barca"), nunca genérico tipo "clique aqui" ou "saiba mais".
 - Imagem inline posicionada perto do trecho de texto que ela ilustra (ex: foto da trilha dentro da seção da trilha), não todas amontoadas no topo.
 - `pubDate` e `updatedDate` iguais na criação do artigo — só diverge se o artigo for de fato revisado depois de publicado.
+- Sugestão de **Schema.org** (`Article`/`FAQPage`/`HowTo`, conforme o tipo de conteúdo) anotada pra cada artigo — ver 1.5 abaixo.
+
+### 1.5. SEO Semântico — planejamento ANTES de escrever (entidade dominante, grafo de conhecimento)
+Camada de planejamento que vem antes do primeiro parágrafo — resolve isso ANTES de escrever, não depois:
+- **Entidade Dominante:** o conceito central e único que o artigo representa no grafo de conhecimento do site. Nunca define como "palavra-chave", mas como conceito (ex: não é "trilha lopes mendes dicas", é "o trajeto do Caminho do Abraão até Lopes Mendes"). Precisa estar clara nas primeiras 100 palavras do texto.
+- **Entidades Relacionadas:** lista de 8 a 15 subtemas/sinônimos/conceitos adjacentes/perguntas que um especialista do assunto responderia — essa lista é feita **antes** de redigir o artigo, e as entidades precisam aparecer naturalmente ao longo do texto (nunca forçadas/empilhadas).
+- **Intenções de busca:** todo artigo precisa satisfazer, no mesmo texto, as intenções plausíveis pro tópico — informacional (o que é/como funciona), comparativa (X vs Y, vale a pena), transacional (quanto custa, onde reservar) e navegacional (como chegar, onde fica) — não só a intenção mais óbvia pro tema.
+- Cobertura real de tópico (contexto, exceção, dado concreto, comparação, exemplo) pra ser a referência mais completa disponível sobre a entidade dominante — isso é o "non-commodity content" da seção 2 (GEO) acima, aplicado já na fase de planejamento, antes de escrever a primeira linha.
+- Resposta direta no início do parágrafo, variação de sinônimo em vez de keyword repetida, FAQ espelhando pergunta real → já é regra na seção 2 (GEO) acima, não repete aqui.
+- Link interno com âncora descritiva → já é regra na seção 1 (SEO técnico) acima.
+- Evidência de experiência, fonte confiável, dado atualizado → já é regra na seção 3 (EEAT) acima.
+
+**Checklist do SEO Semântico** (roda além do checklist de 3.5 — nenhum item aqui some do artigo final):
+- [ ] Entidade dominante clara nas primeiras 100 palavras.
+- [ ] Lista de 8-15 entidades relacionadas foi feita **antes** de escrever e aparece naturalmente no texto.
+- [ ] Artigo cobre as intenções de busca plausíveis pro tópico (informacional/comparativa/transacional/navegacional), não só a mais óbvia.
+- [ ] Artigo cobre variações e desdobramentos da pergunta principal (pergunta mais longa/específica, cenário hipotético, comparação) — não só a pergunta mais básica do tema.
+- [ ] Tem sugestão de Schema.org (`Article`/`FAQPage`/`HowTo`) anotada pro artigo.
+- [ ] Artigo cobre o tópico de forma mais completa que a concorrência, entidades relacionadas incluídas.
 
 ### 2. GEO — otimizar pra ser citado por buscadores generativos (ChatGPT, Gemini, IA Overview do Google, Perplexity)
 - Cada seção (H2) abre com a **resposta direta em 1-2 frases** antes de qualquer contexto ou história — a IA extrai o primeiro parágrafo, não o quinto.
