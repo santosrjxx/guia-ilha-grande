@@ -3,6 +3,12 @@
   "name": "guia-ilha-grande",
   "compatibility_date": "2026-08-29",
   "main": "worker/index.ts",
+  // O domínio custom (www.guiadeilhagrande.com.br) está amarrado via Custom Domain no
+  // dashboard da Cloudflare, fora deste arquivo — não existe "routes" aqui. "workers_dev"
+  // é uma config independente desse binding; desligar aqui só desliga o endpoint público
+  // <nome>.<subdomínio>.workers.dev (que servia o mesmo conteúdo do site sem controle de
+  // indexação próprio — risco de conteúdo duplicado), sem afetar o domínio custom.
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
