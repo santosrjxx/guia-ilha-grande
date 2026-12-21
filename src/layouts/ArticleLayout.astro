@@ -11,7 +11,7 @@ import type { SiloKey } from '../consts';
 
 interface Estabelecimento {
   tipo: 'pousada' | 'restaurante' | 'hotel';
-  foto: string;
+  foto?: string | null;
   fotoAlt?: string | null;
   nome: string;
   descricao: string;
@@ -98,7 +98,7 @@ const estabelecimentoSchemas = (estabelecimentos ?? []).map((e) => ({
   '@context': 'https://schema.org',
   '@type': ESTABELECIMENTO_SCHEMA_TYPE[e.tipo],
   name: e.nome,
-  image: new URL(e.foto, SITE.url).toString(),
+  ...(e.foto ? { image: new URL(e.foto, SITE.url).toString() } : {}),
   ...(e.mapsUrl ? { hasMap: e.mapsUrl } : {}),
   ...(e.instagramUrl ? { sameAs: [e.instagramUrl] } : {}),
 }));

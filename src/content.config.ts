@@ -44,7 +44,7 @@ const articles = defineCollection({
         .array(
           z.object({
             tipo: z.enum(['pousada', 'restaurante', 'hotel']).default('pousada'),
-            foto: z.string(),
+            foto: z.string().nullish(),
             fotoAlt: z.string().nullish(),
             nome: z.string(),
             descricao: z.string(),

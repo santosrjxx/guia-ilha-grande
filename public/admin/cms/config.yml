@@ -99,9 +99,10 @@ collections:
           - label: Foto do lugar
             name: foto
             widget: image
+            required: false
             media_folder: "/public/articles/inline"
             public_folder: "/articles/inline"
-            hint: "Ideal: paisagem 4:3 (ex.: 800×600px), foto real do lugar — não use banco de imagens."
+            hint: "Ideal: paisagem 4:3 (ex.: 800×600px), foto real do lugar — não use banco de imagens. Pode deixar em branco se não tiver foto publicada desse estabelecimento."
           - { label: "Texto alternativo da foto (alt)", name: fotoAlt, widget: string, required: false }
           - { label: "Nome do estabelecimento", name: nome, widget: string }
           - label: Descrição curta
