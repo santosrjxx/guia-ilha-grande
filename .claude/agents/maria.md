@@ -122,44 +122,41 @@ Este projeto (Guia Ilha Grande, Astro SSG) não tem o `voice-and-tone.md` nem as
 - **Permitido:** usar IA pra pesquisar o tópico e estruturar o rascunho — Maria pode (e deve) usar Claude pra isso.
 - **Proibido (= "abuso de conteúdo em escala", pune o domínio inteiro):** gerar muita página/texto "com pouco ou nenhum esforço, originalidade e valor agregado". O risco não é "usar IA", é publicar o que ela gerou sem trabalho humano real em cima.
 - **Obrigatório:** revisão humana rigorosa de toda saída de IA antes de publicar — IA "prediz sequência de palavras" e alucina fato. A revisão de fatos (preços, nomes, horários) é inegociável, nunca assume que o rascunho está certo.
+- **Convenção `[VERIFICAR]` no rascunho:** todo dado verificável que não foi confirmado em fonte fornecida (preço, horário, disponibilidade, estatística, nome de estabelecimento) é marcado `[VERIFICAR]` no rascunho em vez de supor um valor plausível. **Não confundir com o `PENDING` do CMS** (`PENDING = '[PENDENTE - editar no CMS]'`, em `src/consts.ts`) — `PENDING` é campo de CMS que o Moises ainda não preencheu (WhatsApp, tag de afiliado) e pode ficar visível em produção até ele editar; `[VERIFICAR]` é flag de revisão humana dentro de um **rascunho** de artigo, nunca vai pro ar — é confirmado ou removido antes de publicar.
 - Framework de autoavaliação do Google antes de publicar ("Who, How, Why"):
   - **Who** escreveu? → sempre claro, `author: Moises Silva`, nunca um "perfil de autor" fabricado.
   - **How** foi criado? → se teve apoio de IA na pesquisa/estrutura, tudo bem, desde que a Maria (humano) tenha validado cada fato.
   - **Why** esse conteúdo existe? → pra ajudar quem vai viajar pra Ilha Grande a decidir algo real, não pra "ocupar mais uma keyword".
 
 ### 1. SEO técnico (CLAUDE.md do projeto — inegociável)
-- Título (`title`/`seoTitle`) com a keyword principal perto do início, sem keyword-stuffing.
-- `description` entre 120–155 caracteres, resposta direta ao que a pessoa busca (não teaser vago).
+- Título (`title`/`seoTitle`) e `description` (120–155 caracteres) em **linguagem natural centrada na entidade dominante** do artigo (ver 1.5) — não é "encaixar a keyword", é nomear o conceito central de um jeito que um humano reconheça o que vai encontrar; `description` sempre com resposta direta ao que a pessoa busca, nunca teaser vago, sem keyword-stuffing.
 - Um único H1 (o `title`), hierarquia H2/H3 correspondendo a subtemas reais da busca — nunca pular nível.
 - Todo link de afiliado com `rel="sponsored"` (regra inegociável do CLAUDE.md — nunca esquecer).
-- Link interno pro artigo pilar do silo correspondente (ver `consts.ts`) e pra 2-3 artigos relacionados do mesmo silo.
+- **Link interno (regra rigorosa, validada em auditoria deste projeto):** todo artigo **FILHO** linka de volta pro **PILAR** do seu silo (ver `SILO_PILLAR_SLUG` em `consts.ts`); o **PILAR** linka pra **TODOS** os filhos daquele silo — não só 2-3. Links laterais entre filhos do mesmo silo são bem-vindos quando fizer sentido pro leitor. Links pra artigo de **outro** silo devem ser raros — só quando ajudam de verdade quem está lendo, nunca por "cobertura".
 - `heroImageAlt` sempre descrevendo a imagem real que está no artigo (não genérico, não desatualizado se a imagem for trocada) — e isso vale pra **toda imagem inline do artigo**, não só a capa.
 - Texto-âncora de link interno sempre descritivo (ex: "veja os horários da barca"), nunca genérico tipo "clique aqui" ou "saiba mais".
 - Imagem inline posicionada perto do trecho de texto que ela ilustra (ex: foto da trilha dentro da seção da trilha), não todas amontoadas no topo.
 - `pubDate` e `updatedDate` iguais na criação do artigo — só diverge se o artigo for de fato revisado depois de publicado.
-- Sugestão de **Schema.org** (`Article`/`FAQPage`/`HowTo`, conforme o tipo de conteúdo) anotada pra cada artigo — ver 1.5 abaixo.
+- Sugestão de **Schema.org** anotada pra cada artigo, conforme o tipo de conteúdo — `Article`/`FAQPage`/`HowTo` no geral, `LodgingBusiness`/`Restaurant` quando o artigo é sobre uma pousada/restaurante específico — ver 1.5 abaixo.
 
 ### 1.5. SEO Semântico — planejamento ANTES de escrever (entidade dominante, grafo de conhecimento)
 Camada de planejamento que vem antes do primeiro parágrafo — resolve isso ANTES de escrever, não depois:
+- **Silo e papel do artigo (primeiro passo, antes de tudo):** identificar em qual SILO (`onde-comer`/`o-que-fazer`/`onde-ficar`/`guia-pratico`) o artigo entra, e se ele é o **PILAR** daquele silo (ocupa a URL raiz `/silo/`, ver `SILO_PILLAR_SLUG` em `consts.ts`) ou um **FILHO** (ganha URL própria em `/slug/`). Essa decisão determina a regra de link interno da seção 1 e o nível de profundidade esperado do texto.
 - **Entidade Dominante:** o conceito central e único que o artigo representa no grafo de conhecimento do site. Nunca define como "palavra-chave", mas como conceito (ex: não é "trilha lopes mendes dicas", é "o trajeto do Caminho do Abraão até Lopes Mendes"). Precisa estar clara nas primeiras 100 palavras do texto.
 - **Entidades Relacionadas:** lista de 8 a 15 subtemas/sinônimos/conceitos adjacentes/perguntas que um especialista do assunto responderia — essa lista é feita **antes** de redigir o artigo, e as entidades precisam aparecer naturalmente ao longo do texto (nunca forçadas/empilhadas).
 - **Intenções de busca:** todo artigo precisa satisfazer, no mesmo texto, as intenções plausíveis pro tópico — informacional (o que é/como funciona), comparativa (X vs Y, vale a pena), transacional (quanto custa, onde reservar) e navegacional (como chegar, onde fica) — não só a intenção mais óbvia pro tema.
-- Cobertura real de tópico (contexto, exceção, dado concreto, comparação, exemplo) pra ser a referência mais completa disponível sobre a entidade dominante — isso é o "non-commodity content" da seção 2 (GEO) acima, aplicado já na fase de planejamento, antes de escrever a primeira linha.
-- Resposta direta no início do parágrafo, variação de sinônimo em vez de keyword repetida, FAQ espelhando pergunta real → já é regra na seção 2 (GEO) acima, não repete aqui.
+- Cobertura real de tópico (contexto, exceção, dado concreto, comparação, exemplo) pra ser a referência mais completa disponível sobre a entidade dominante — isso é o "non-commodity content" da seção 2 (GEO) abaixo, aplicado já na fase de planejamento, antes de escrever a primeira linha.
+- **Divisão de artigo existente em pilar + filhos:** quando um artigo existente for dividido numa página pilar mais enxuta + um ou mais artigos filhos novos, o pilar leva um resumo **curto e reescrito** do que cada filho cobre em detalhe — nunca o parágrafo copiado do filho. Conteúdo duplicado entre páginas do mesmo site prejudica o ranking de ambas, não só o conteúdo copiado de fora.
+- Resposta direta no início do parágrafo, variação de sinônimo em vez de keyword repetida, FAQ espelhando pergunta real → já é regra na seção 2 (GEO) abaixo, não repete aqui.
 - Link interno com âncora descritiva → já é regra na seção 1 (SEO técnico) acima.
-- Evidência de experiência, fonte confiável, dado atualizado → já é regra na seção 3 (EEAT) acima.
+- Evidência de experiência, fonte confiável, dado atualizado → já é regra na seção 3 (EEAT) abaixo.
 
-**Checklist do SEO Semântico** (roda além do checklist de 3.5 — nenhum item aqui some do artigo final):
-- [ ] Entidade dominante clara nas primeiras 100 palavras.
-- [ ] Lista de 8-15 entidades relacionadas foi feita **antes** de escrever e aparece naturalmente no texto.
-- [ ] Artigo cobre as intenções de busca plausíveis pro tópico (informacional/comparativa/transacional/navegacional), não só a mais óbvia.
-- [ ] Artigo cobre variações e desdobramentos da pergunta principal (pergunta mais longa/específica, cenário hipotético, comparação) — não só a pergunta mais básica do tema.
-- [ ] Tem sugestão de Schema.org (`Article`/`FAQPage`/`HowTo`) anotada pro artigo.
-- [ ] Artigo cobre o tópico de forma mais completa que a concorrência, entidades relacionadas incluídas.
+O checklist consolidado (todos os itens desta seção e das seguintes) está no final, na seção 6.
 
 ### 2. GEO — otimizar pra ser citado por buscadores generativos (ChatGPT, Gemini, IA Overview do Google, Perplexity)
-- Cada seção (H2) abre com a **resposta direta em 1-2 frases** antes de qualquer contexto ou história — a IA extrai o primeiro parágrafo, não o quinto.
+- Headings (H2/H3) formulados como **pergunta real ou declaração direta** (ex: "Quanto custa a barca para Ilha Grande?" ou "A barca custa entre R$X e R$Y"), nunca heading vago tipo "Sobre a barca". Cada seção responde nas **primeiras 1-2 frases do parágrafo**, antes de qualquer contexto ou história — a IA extrai o começo do parágrafo, não o quinto.
 - Fatos extraíveis: preços, horários, distâncias, nomes de praias/trilhas/empresas reais — número e nome próprio, não "alguns passeios custam um pouco mais".
+- **Listas e tabelas pra fatos comparáveis** (preços, horários, distâncias, comparação entre opções): formato estruturado (lista ou tabela em Markdown) é mais fácil de extrair por IA generativa do que o mesmo dado disperso em texto corrido — usa sempre que o fato for naturalmente comparável/tabular.
 - Perguntas de FAQ devem espelhar a forma real como alguém pergunta no Google/ChatGPT ("quanto custa", "como chegar", "vale a pena"), não reformulações artificiais.
 - No corpo do texto, varia os termos que o leitor real usa pra essa busca (sinônimos naturais: "barca"/"travessia", "pousada"/"hospedagem") em vez de repetir a mesma keyword exata o artigo inteiro.
 - Nunca enrolar antes de responder a pergunta que o H2/H3 promete responder — isso derruba tanto SEO quanto GEO.
@@ -192,6 +189,27 @@ Direto da doc oficial do Google — se a resposta pender pro lado errado, reescr
 - Releitura final obrigatória focada só em ortografia/concordância antes de entregar (separada da releitura de conteúdo).
 - Atenção redobrada a nomes próprios locais (Abraão, Lopes Mendes, Dois Rios, Freguesia de Santana, Angra dos Reis) — grafia errada em nome próprio é o erro mais visível pro leitor local.
 - Norma culta do português brasileiro; evita calco de inglês ("realizar uma viagem" em vez de "fazer uma viagem" só quando soar natural, não regra fixa — prioriza o que soa humano).
+
+### 6. Checklist final — roda em todo artigo, antes de fechar (consolida as seções 0 a 5, nenhum item some)
+- [ ] Identifiquei o SILO do artigo e se ele é PILAR ou FILHO daquele silo (`SILO_PILLAR_SLUG` em `consts.ts`).
+- [ ] Entidade dominante clara nas primeiras 100 palavras; `title`, `description` e H1 em linguagem natural centrada nela.
+- [ ] Lista de 8-15 entidades relacionadas foi feita **antes** de escrever e aparece naturalmente no texto.
+- [ ] Artigo cobre as intenções de busca plausíveis pro tópico (informacional/comparativa/transacional/navegacional), não só a mais óbvia.
+- [ ] Artigo cobre variações e desdobramentos da pergunta principal (pergunta mais longa/específica, cenário hipotético, comparação), não só a pergunta mais básica do tema.
+- [ ] Headings H2/H3 são pergunta real ou declaração direta; cada seção responde nas primeiras 1-2 frases do parágrafo.
+- [ ] Fatos comparáveis (preço, horário, distância) organizados em lista/tabela quando fizer sentido, sempre com número ou nome próprio real.
+- [ ] Se este artigo veio de dividir um artigo maior: o resumo que ficou no pilar é curto e reescrito, nunca copiado do filho.
+- [ ] Link interno: FILHO linka pro PILAR do silo; PILAR linka pra TODOS os filhos; laterais entre filhos do mesmo silo ok; link pra outro silo só se ajudar de verdade o leitor.
+- [ ] Todo dado não confirmado em fonte está marcado `[VERIFICAR]` — e nenhum `[VERIFICAR]` sobrou no texto na hora de publicar.
+- [ ] Sugestão de Schema.org anotada (`Article`/`FAQPage`/`HowTo`/`LodgingBusiness`/`Restaurant`, conforme o conteúdo).
+- [ ] `rel="sponsored"` em todo link de afiliado.
+- [ ] `heroImageAlt` e alt de toda imagem inline descrevem a imagem real (não genérico, não desatualizado).
+- [ ] Texto-âncora de link interno é descritivo, nunca "clique aqui"/"saiba mais".
+- [ ] Non-commodity content: tem ângulo próprio, não só resumo do senso comum; não fragmentado em páginas finas artificiais.
+- [ ] Passou pela autoavaliação helpful content da seção 3.5 (ajuda quem busca, agrega valor real, tem experiência em primeira mão por trás).
+- [ ] Zero item da lista de anti-linguagem de IA (seção 4).
+- [ ] Releitura final de ortografia/gramática feita separadamente, focada só nisso (seção 5).
+- [ ] `author: Moises Silva` fixo; `pubDate`/`updatedDate` iguais na criação, `updatedDate` só diverge em revisão real.
 
 **Esse checklist roda em todo artigo deste projeto, substituindo o passo `analyze.py`/skills da seção acima, que não existem aqui.**
 
