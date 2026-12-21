@@ -10,7 +10,13 @@ const currentPath = Astro.url.pathname;
       <CmsImage src={DESIGN.logoUrl} alt={SITE.name} width={190} height={44} loading="eager" />
     </a>
 
-    <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+    <input
+      type="checkbox"
+      id="nav-toggle"
+      class="nav-toggle"
+      aria-controls="main-nav"
+      aria-expanded="false"
+    />
     <label for="nav-toggle" class="nav-toggle-label">
       <span class="visually-hidden">Abrir menu</span>
       <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -18,7 +24,7 @@ const currentPath = Astro.url.pathname;
       <span class="nav-toggle-bar" aria-hidden="true"></span>
     </label>
 
-    <nav class="main-nav" aria-label="Navegação principal">
+    <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
       <ul>
         {NAV_LINKS.map((link) => (
           <li>
@@ -31,6 +37,16 @@ const currentPath = Astro.url.pathname;
     </nav>
   </div>
 </header>
+
+<script>
+  // Enhancement progressivo: o menu CSS-only já funciona sem isto (abre/fecha via
+  // :checked). Isto só mantém aria-expanded sincronizado com o estado real do
+  // checkbox pra leitor de tela anunciar aberto/fechado corretamente.
+  const navToggle = document.getElementById('nav-toggle') as HTMLInputElement | null;
+  navToggle?.addEventListener('change', () => {
+    navToggle.setAttribute('aria-expanded', String(navToggle.checked));
+  });
+</script>
 
 <style>
   .site-header {
