@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
+Disallow: /go/
+Disallow: /*/am/
+Disallow: /*/bk/
+Disallow: /*/ml/
+Disallow: /*/ot/
+Disallow: /*/rc/
 
 Sitemap: https://www.guiadeilhagrande.com.br/sitemap-index.xml
