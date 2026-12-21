@@ -9,6 +9,17 @@ import CmsImage from '../components/CmsImage.astro';
 import { SITE, SILOS } from '../consts';
 import type { SiloKey } from '../consts';
 
+interface Estabelecimento {
+  tipo: 'pousada' | 'restaurante' | 'hotel';
+  foto: string;
+  fotoAlt?: string | null;
+  nome: string;
+  descricao: string;
+  mapsUrl?: string | null;
+  bookingUrl?: string | null;
+  instagramUrl?: string | null;
+}
+
 interface Props {
   title: string;
   seoTitle?: string;
@@ -28,6 +39,7 @@ interface Props {
   author: string;
   faq?: { question: string; answer: string }[];
   ctaText?: string;
+  estabelecimentos?: Estabelecimento[] | null;
 }
 
 const {
@@ -46,6 +58,7 @@ const {
   author,
   faq,
   ctaText,
+  estabelecimentos,
 } = Astro.props;
 
 const siloInfo = SILOS[silo];
@@ -67,6 +80,28 @@ const articleSchema = {
   dateModified: (updatedDate ?? pubDate).toISOString(),
   mainEntityOfPage: new URL(`/${path}/`, SITE.url).toString(),
 };
+
+// Schema.org por estabelecimento recomendado no artigo (pousada/restaurante/hotel) — só
+// com os campos que o CMS já coleta (nome, foto, mapa, Instagram). Sem endereço formal nem
+// faixa de preço estruturados hoje, então essas propriedades ficam de fora em vez de inventar
+// dado: Restaurant/LodgingBusiness é válido pro Google mesmo sem elas (obrigatório é só
+// "name"). bookingUrl fica fora também — é um link de redirecionamento de afiliado do próprio
+// domínio, bloqueado de indexação via robots.txt, não uma página de identidade do
+// estabelecimento (diferente de mapsUrl/instagramUrl).
+const ESTABELECIMENTO_SCHEMA_TYPE: Record<Estabelecimento['tipo'], 'Restaurant' | 'LodgingBusiness'> = {
+  restaurante: 'Restaurant',
+  pousada: 'LodgingBusiness',
+  hotel: 'LodgingBusiness',
+};
+
+const estabelecimentoSchemas = (estabelecimentos ?? []).map((e) => ({
+  '@context': 'https://schema.org',
+  '@type': ESTABELECIMENTO_SCHEMA_TYPE[e.tipo],
+  name: e.nome,
+  image: new URL(e.foto, SITE.url).toString(),
+  ...(e.mapsUrl ? { hasMap: e.mapsUrl } : {}),
+  ...(e.instagramUrl ? { sameAs: [e.instagramUrl] } : {}),
+}));
 ---
 
 <BaseLayout
@@ -74,7 +109,7 @@ const articleSchema = {
   description={description}
   image={heroImage}
   type="article"
-  schema={[articleSchema]}
+  schema={[articleSchema, ...estabelecimentoSchemas]}
 >
   <article class="container article">
     <Breadcrumbs
